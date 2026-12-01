@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# S3 credentials
+secretkeys.py
+
+# Local datasets
+data/
+
+# macOS
+.DS_Store
