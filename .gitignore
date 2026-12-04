@@ -230,3 +230,6 @@ data/
 
 # macOS
 .DS_Store
+
+# Model artifacts
+artifacts/
