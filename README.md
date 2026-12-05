@@ -72,3 +72,55 @@ docker run --rm \
 | MAE | RMSE | R2 |
 |---|---|---|
 | 106.6567 | 284.3056 | 0.2032 |
+
+## FastAPI и Docker Compose
+
+Для получения прогнозов используется FastAPI.
+Модель загружается при запуске сервиса.
+
+Запуск всего проекта:
+
+```bash
+docker compose up --build
+```
+
+Сначала запускается контейнер train, который загружает
+данные из S3, обучает модель и сохраняет её в общий volume.
+
+После успешного завершения обучения запускается контейнер api.
+
+Документация API: http://localhost:8000/docs
+
+Эндпоинт для прогнозирования: POST /predict
+
+Пример входных данных:
+
+```json
+{
+  "latitude": 48.8566,
+  "longitude": 2.3522,
+  "accommodates": 2,
+  "bathrooms": 1,
+  "bedrooms": 1,
+  "beds": 1,
+  "minimum_nights": 2,
+  "neighbourhood_cleansed": "Louvre",
+  "property_type": "Entire rental unit",
+  "room_type": "Entire home/apt"
+}
+```
+
+Пример ответа:
+
+```json
+{
+  "prediction": 397.7735421676989
+}
+```
+
+Остановка проекта:
+
+```bash
+docker compose down
+```
+
