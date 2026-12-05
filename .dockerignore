@@ -1,0 +1,11 @@
+.git/
+.gitignore
+.env
+secretkeys.py
+data/
+artifacts/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+*.ipynb
+
