@@ -124,3 +124,19 @@ docker compose up --build
 docker compose down
 ```
 
+## MLflow
+
+В ноутбуке `03_mlflow.ipynb` проведено три эксперимента:
+
+- LinearRegression
+- RandomForestRegressor (100 деревьев, max_depth=10)
+- RandomForestRegressor (200 деревьев, max_depth=20)
+
+Данные разделены на train, validation и test в соотношении 60/20/20.
+
+С помощью MLflow сохраняются гиперпараметры, метрики и обученные Pipeline.
+Модели сравниваются по MAE, RMSE и R2.
+Лучшая модель выбирается по MAE на валидационной выборке.
+
+Для запуска экспериментов необходимо выполнить все ячейки `03_mlflow.ipynb`.
+
