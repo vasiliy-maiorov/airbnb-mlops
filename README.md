@@ -1,6 +1,7 @@
 # Airbnb MLOps
 
 Учебный проект по курсу MLOps
+Задача проекта: прогнозирование стоимости жилья Airbnb в Лондоне
 
 ## Данные
 
@@ -8,7 +9,19 @@
 
 - Bucket: `mlops26-course-bucket`
 - Key: `prepared/train.csv`
+- 
+## Настройка S3
 
+Создайте файл `.env` на основе `.env.example`
+
+Переменные окружения:
+
+- AWS_ACCESS_KEY_ID
+- AWS_SECRET_ACCESS_KEY
+- S3_ENDPOINT_URL
+- S3_BUCKET
+- S3_KEY
+- 
 ## Установка библиотек
 
 ```bash
@@ -29,7 +42,7 @@ Python 3.11, Anaconda, JupyterLab
 ## Обучение модели
 
 Для обучения используется LinearRegression с предобработкой
-через Pipeline и ColumnTransformer.
+через Pipeline и ColumnTransformer
 
 Локальный запуск:
 
@@ -41,7 +54,7 @@ python -m src.train
 ## Docker Batch
 
 Перед запуском необходимо создать файл .env на основе
-.env.example и заполнить ключи доступа к S3.
+.env.example и заполнить ключи доступа к S3
 
 Сборка образа:
 
@@ -65,7 +78,7 @@ docker run --rm \
   airbnb-train
 ```
 
-Модель сохраняется в volume airbnb-models.
+Модель сохраняется в volume airbnb-models
 
 ## Метрики модели
 
@@ -75,8 +88,8 @@ docker run --rm \
 
 ## FastAPI и Docker Compose
 
-Для получения прогнозов используется FastAPI.
-Модель загружается при запуске сервиса.
+Для получения прогнозов используется FastAPI
+Модель загружается при запуске сервиса
 
 Запуск всего проекта:
 
@@ -85,9 +98,9 @@ docker compose up --build
 ```
 
 Сначала запускается контейнер train, который загружает
-данные из S3, обучает модель и сохраняет её в общий volume.
+данные из S3, обучает модель и сохраняет её в общий volume
 
-После успешного завершения обучения запускается контейнер api.
+После успешного завершения обучения запускается контейнер api
 
 Документация API: http://localhost:8000/docs
 
@@ -132,27 +145,27 @@ docker compose down
 - RandomForestRegressor (100 деревьев, max_depth=10)
 - RandomForestRegressor (200 деревьев, max_depth=20)
 
-Данные разделены на train, validation и test в соотношении 60/20/20.
+Данные разделены на train, validation и test в соотношении 60/20/20
 
-С помощью MLflow сохраняются гиперпараметры, метрики и обученные Pipeline.
-Модели сравниваются по MAE, RMSE и R2.
-Лучшая модель выбирается по MAE на валидационной выборке.
+С помощью MLflow сохраняются гиперпараметры, метрики и обученные Pipeline
+Модели сравниваются по MAE, RMSE и R2
+Лучшая модель выбирается по MAE на валидационной выборке
 
-Для запуска экспериментов необходимо выполнить все ячейки `03_mlflow.ipynb`.
+Для запуска экспериментов необходимо выполнить все ячейки `03_mlflow.ipynb`
 
 ## Тестирование
 
-Для тестирования используется pytest.
+Для тестирования используется pytest
 
 Тесты находятся в папке `tests/`:
 
-- test_data.py - загрузка данных из S3.
-- test_pipeline.py - предобработка и предсказания.
-- test_serialization.py - сохранение и загрузка модели.
-- test_api.py - проверка POST /predict.
+- test_data.py - загрузка данных из S3
+- test_pipeline.py - предобработка и предсказания
+- test_serialization.py - сохранение и загрузка модели
+- test_api.py - проверка POST /predict
 
-Для тестирования используются небольшие наборы данных и mock-объекты.
-Доступ к S3 и запуск Docker не требуются.
+Для тестирования используются небольшие наборы данных и mock-объекты
+Доступ к S3 и запуск Docker не требуются
 
 Запуск тестов:
 
@@ -164,21 +177,23 @@ pytest -v
 
 ## CI
 
-Для автоматического тестирования используется GitHub Actions.
+Для автоматического тестирования используется GitHub Actions
 
-Workflow находится в `.github/workflows/tests.yml`.
+Workflow находится в `.github/workflows/tests.yml`
 При каждом push и pull request устанавливается Python 3.11,
-необходимые зависимости и запускается pytest.
+необходимые зависимости и запускается pytest
 
 Результаты тестирования доступны во вкладке Actions на GitHub
 
 ## Streamlit
 
-Приложение для анализа предсказаний модели: загрузка CSV, описательная статистика, визуализация распределений и сравнение двух выборок.
+Приложение для анализа предсказаний модели: загрузка CSV, описательная статистика, визуализация распределений и сравнение двух выборок
 
-Подготовка CSV (необходимы `data/train.csv` и `artifacts/model.pkl`):
+Подготовка данных и предсказаний:
 
 ```bash
+python -m src.train
+python -c "from pathlib import Path; from src.data import load_data; Path('data').mkdir(exist_ok=True); load_data().to_csv('data/train.csv', index=False)"
 python -m src.prepare_predictions
 ```
 
