@@ -190,5 +190,17 @@ pip install -r requirements-dev.txt
 streamlit run app.py
 ```
 
-Загрузите `baseline.csv` и `new.csv` из `data/predictions/` или другие CSV со столбцом `prediction`.
+Загрузите `baseline.csv` и `new.csv` из `data/predictions/` или другие CSV со столбцом `prediction`
 
+## Bootstrap
+
+В ноутбуке `04_bootstrap.ipynb` проведено статистическое
+сравнение Linear Regression и Random Forest по MAE
+
+Использован парный bootstrap (10000 итераций)
+
+- Разница MAE: 2.41
+- 95% доверительный интервал: [-11.31, 13.99]
+- p-value: 0.6954
+
+Статистически значимых различий по MAE не обнаружено
