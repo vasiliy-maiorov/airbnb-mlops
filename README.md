@@ -170,4 +170,25 @@ Workflow находится в `.github/workflows/tests.yml`.
 При каждом push и pull request устанавливается Python 3.11,
 необходимые зависимости и запускается pytest.
 
-Результаты тестирования доступны во вкладке Actions на GitHub.
+Результаты тестирования доступны во вкладке Actions на GitHub
+
+## Streamlit
+
+Приложение для анализа предсказаний модели: загрузка CSV, описательная статистика, визуализация распределений и сравнение двух выборок.
+
+Подготовка CSV (необходимы `data/train.csv` и `artifacts/model.pkl`):
+
+```bash
+python -m src.prepare_predictions
+```
+
+Запуск:
+
+```bash
+pip install -r requirements.txt
+pip install -r requirements-dev.txt
+streamlit run app.py
+```
+
+Загрузите `baseline.csv` и `new.csv` из `data/predictions/` или другие CSV со столбцом `prediction`.
+
